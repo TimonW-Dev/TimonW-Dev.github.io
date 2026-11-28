@@ -53,7 +53,10 @@ input[type="search"], input[type="text"], textarea, select, button {
   border: 1px solid var(--border); border-radius: 6px; padding: .5rem .7rem;
 }
 button { cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; font-weight: 600; }
-.theme-toggle { background: var(--panel); color: var(--text); border: 1px solid var(--border); line-height: 1; padding: .5rem .65rem; }
+.theme-toggle {
+  display: grid; width: 2.25rem; height: 2.25rem; place-items: center; padding: 0;
+  background: var(--panel); color: var(--text); border: 1px solid var(--border); line-height: 1;
+}
 .theme-toggle:hover { border-color: var(--accent); }
 .search { flex: 1 1 300px; min-width: 220px; max-width: 620px; order: 1; }
 .search input { width: 100%; }
