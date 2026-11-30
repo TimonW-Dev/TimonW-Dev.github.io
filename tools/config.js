@@ -30,6 +30,12 @@ export const tools = [
     css: 'tools/chmod-simulator/tool.css',
   },
   {
+    name: 'unix-epoch-converter',
+    category: 'calculators',
+    size: { w: 2, h: 1 },
+    css: 'tools/unix-epoch-converter/tool.css',
+  },
+  {
     name: 'nato-phonetic-alphabet',
     category: 'phonetic-alphabets',
     size: { w: 1, h: 1 },
