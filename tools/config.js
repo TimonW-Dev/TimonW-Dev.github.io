@@ -7,6 +7,7 @@ export const categories = [
   { id: 'network', title: 'Network' },
   { id: 'security', title: 'Security' },
   { id: 'encoders-decoders', title: 'Encoders / Decoders' },
+  { id: 'generators', title: 'Generators' },
   { id: 'cheatsheets', title: 'Cheatsheets' },
 ];
 
@@ -69,6 +70,12 @@ export const tools = [
     name: 'base64',
     category: 'encoders-decoders',
     size: { w: 1, h: 1 },
+  },
+  {
+    name: 'find-command-generator',
+    category: 'generators',
+    size: { w: 2, h: 1 },
+    css: 'tools/find-command-generator/tool.css',
   },
   {
     name: 'docker-cheatsheet',

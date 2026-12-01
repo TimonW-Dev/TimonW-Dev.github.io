@@ -1,0 +1,268 @@
+.findgen {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  min-width: 0;
+}
+
+.findgen-presets,
+.findgen-templates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+
+.findgen-presets-label {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-right: .15rem;
+}
+
+.findgen-chip {
+  padding: .25rem .55rem;
+  font-size: .8rem;
+  font-weight: 500;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.findgen-chip:hover,
+.findgen-chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.findgen-chip-reset {
+  color: var(--muted);
+}
+
+.findgen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem .75rem;
+}
+
+.findgen-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem .75rem;
+  margin-top: .55rem;
+}
+
+.findgen-span-2 {
+  grid-column: span 2;
+}
+
+.findgen-field {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.findgen-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.findgen-field input[type="text"],
+.findgen-field select {
+  width: 100%;
+  min-width: 0;
+  padding: .42rem .6rem;
+  font-size: .92rem;
+}
+
+.findgen-field input[type="text"] {
+  font-family: ui-monospace, monospace;
+}
+
+.findgen-field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.findgen-field input:disabled,
+.findgen-field select:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.findgen-compound {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1fr);
+  gap: .4rem;
+}
+
+.findgen-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-top: .1rem;
+}
+
+.findgen-check {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .85rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.findgen-check input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.findgen-exec-panel {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.findgen-exec-panel[hidden] {
+  display: none;
+}
+
+.findgen-advanced {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .5rem .75rem;
+  background: var(--bg);
+}
+
+.findgen-advanced summary {
+  cursor: pointer;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--muted);
+  user-select: none;
+}
+
+.findgen-advanced summary:hover,
+.findgen-advanced summary:focus-visible {
+  color: var(--text);
+}
+
+.findgen-advanced .findgen-options-row {
+  margin-top: .55rem;
+}
+
+.findgen-warning {
+  padding: .5rem .7rem;
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  color: var(--danger-text);
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.findgen-warning[hidden] {
+  display: none;
+}
+
+.findgen-output-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.findgen-command {
+  display: block;
+  min-width: 0;
+  font-family: ui-monospace, monospace;
+  font-size: .92rem;
+  line-height: 1.45;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.findgen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.findgen-copy,
+.findgen-copy-secondary {
+  padding: .4rem .8rem;
+  font-size: .88rem;
+}
+
+.findgen-copy-secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.findgen-copy-secondary:hover,
+.findgen-copy-secondary:focus-visible {
+  background: var(--panel);
+}
+
+.findgen-copy-secondary[hidden] {
+  display: none;
+}
+
+.findgen-summary {
+  margin: 0;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.findgen-status {
+  min-height: 1.25em;
+  margin: 0;
+  font-size: .85rem;
+  color: var(--ok-text);
+}
+
+.findgen-status.is-error {
+  color: var(--danger-text);
+}
+
+/* Full standalone page gets extra breathing room */
+.tool-page-body .findgen {
+  gap: .85rem;
+}
+
+.tool-page-body .findgen-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .tool-page-body .findgen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .findgen-adv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .findgen-grid,
+  .tool-page-body .findgen-grid,
+  .findgen-adv-grid {
+    grid-template-columns: 1fr;
+  }
+  .findgen-span-2 {
+    grid-column: auto;
+  }
+  .findgen-compound {
+    grid-template-columns: 1fr;
+  }
+}
