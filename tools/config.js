@@ -60,6 +60,12 @@ export const tools = [
     css: 'tools/port-lookup/tool.css',
   },
   {
+    name: 'subnet-calculator',
+    category: 'network',
+    size: { w: 2, h: 1 },
+    css: 'tools/subnet-calculator/tool.css',
+  },
+  {
     name: 'cve-lookup',
     category: 'security',
     size: { w: 1, h: 1 },
