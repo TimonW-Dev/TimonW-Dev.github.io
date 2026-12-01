@@ -72,6 +72,12 @@ export const tools = [
     css: 'tools/cve-lookup/tool.css',
   },
   {
+    name: 'file-hash-calculator',
+    category: 'security',
+    size: { w: 1, h: 1 },
+    css: 'tools/file-hash-calculator/tool.css',
+  },
+  {
     name: 'base64',
     category: 'encoders-decoders',
     size: { w: 1, h: 1 },
