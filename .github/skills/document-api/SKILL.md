@@ -13,6 +13,7 @@ Every approved external data service must be listed in `pages/apis.html` in the 
 - No CDNs, trackers, analytics, or third-party scripts/fonts. Only necessary data requests (`fetch`) to a reviewed and documented service are allowed.
 - Send the minimum data needed (e.g. only the first 3 bytes of a MAC address).
 - Explain what user data is sent and why; do not transmit unrelated or unnecessary data.
+- Verify that service SDKs, scripts, data or other third-party materials used by the integration are compatible with Apache License 2.0 and preserve any required notices.
 
 ## Steps
 1. Open `pages/apis.html` and replace the placeholder row ("No external services are used yet…") with a real row; remove the placeholder once the first entry exists. Use the commented example row as the template:
