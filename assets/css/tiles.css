@@ -80,6 +80,38 @@
   text-align: center;
 }
 .desc { margin: 0; color: var(--muted); font-size: .9rem; }
+.offline-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: .25rem 0;
+  padding: .3rem .65rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.offline-status::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  flex: 0 0 .55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.offline-status.works-offline {
+  color: var(--ok-text);
+  background: rgba(114, 216, 140, .1);
+}
+.offline-status.requires-internet {
+  color: var(--favorite);
+  background: rgba(242, 194, 48, .1);
+}
+.offline-status-note { margin: 0; color: var(--muted); font-size: .9rem; }
+.download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .5rem; }
 .body { display: flex; flex-direction: column; gap: .5rem; }
 .body label { font-size: .85rem; color: var(--muted); }
 .out { font-family: ui-monospace, monospace; word-break: break-all; }

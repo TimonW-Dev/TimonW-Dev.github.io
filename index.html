@@ -20,6 +20,16 @@
         <time id="site-time"></time>
       </div>
     </div>
+    <div class="header-download-slot">
+      <button id="download-all-offline" class="offline-download-icon" type="button"
+        aria-label="Download all tools as a ZIP"
+        data-tooltip="Download the complete offline site as a ZIP">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+          <path d="M5 17v3h14v-3"></path>
+        </svg>
+      </button>
+    </div>
     <details class="display-settings">
       <summary aria-label="Date and time settings" title="Date and time settings">⚙</summary>
       <div class="settings-menu">
@@ -33,10 +43,12 @@
     </div>
   </header>
   <main>
+    <p id="overview-download-status" class="download-status" role="status" aria-live="polite"></p>
     <div id="categories"></div>
     <p id="empty" class="empty hidden">No tools found.</p>
   </main>
   <footer>
+    <a href="pages/downloads.html">Offline downloads</a>
     <a href="pages/imprint.html">Imprint</a>
     <a href="pages/privacy.html">Privacy</a>
     <a href="pages/terms.html">Terms</a>
