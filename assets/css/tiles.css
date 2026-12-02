@@ -112,6 +112,41 @@
 }
 .offline-status-note { margin: 0; color: var(--muted); font-size: .9rem; }
 .download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .5rem; }
+.download-tile {
+  position: relative;
+  min-height: 210px;
+  padding-top: 1rem;
+}
+.download-tile-title {
+  margin: 0;
+  padding-right: 10.5rem;
+  font-size: 1.05rem;
+}
+.download-status-tag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  margin: 0;
+}
+.download-tile .download-actions {
+  margin-top: auto;
+  justify-content: flex-end;
+}
+.offline-open-button {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--border);
+}
+.offline-open-button:hover { border-color: var(--accent); filter: none; }
+
+@media (max-width: 600px) {
+  .download-tile { min-height: 190px; }
+  .download-tile-title { padding-right: 0; padding-bottom: 2.75rem; }
+  .download-status-tag { top: 3.25rem; right: auto; left: 1rem; }
+  .download-tile .download-actions { justify-content: stretch; }
+  .download-tile .download-actions a,
+  .download-tile .download-actions button { flex: 1 1 140px; }
+}
 .body { display: flex; flex-direction: column; gap: .5rem; }
 .body label { font-size: .85rem; color: var(--muted); }
 .out { font-family: ui-monospace, monospace; word-break: break-all; }
