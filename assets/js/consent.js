@@ -52,6 +52,7 @@ function link(href, text) {
 
 function show(changed = false) {
   if (document.getElementById('consent')) return;
+  document.dispatchEvent(new CustomEvent('sas-consent-change', { detail: { granted: false } }));
   const wrap = document.createElement('div');
   wrap.id = 'consent';
   wrap.setAttribute('role', 'dialog');
@@ -86,6 +87,7 @@ function show(changed = false) {
     const hash = await fingerprint();
     try { localStorage.setItem(KEY, JSON.stringify({ hash })); } catch { /* storage blocked: ask again next visit */ }
     wrap.remove();
+    document.dispatchEvent(new CustomEvent('sas-consent-change', { detail: { granted: true } }));
   });
   box.append(links, ok);
   wrap.append(box);
@@ -109,5 +111,7 @@ export async function initConsent() {
     return;
   }
   const current = await fingerprint();
-  if (current && saved.hash !== current) show(true);
+  if (!current) return;
+  if (saved.hash !== current) show(true);
+  else document.dispatchEvent(new CustomEvent('sas-consent-change', { detail: { granted: true } }));
 }
