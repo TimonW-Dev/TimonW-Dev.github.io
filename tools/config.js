@@ -36,6 +36,7 @@ export const tools = [
   {
     name: 'unix-epoch-converter',
     category: 'calculators',
+    offline: true,
     size: { w: 2, h: 1 },
     css: 'tools/unix-epoch-converter/tool.css',
   },
@@ -70,6 +71,7 @@ export const tools = [
   {
     name: 'subnet-calculator',
     category: 'network',
+    offline: true,
     size: { w: 2, h: 1 },
     css: 'tools/subnet-calculator/tool.css',
   },
@@ -83,6 +85,7 @@ export const tools = [
   {
     name: 'file-hash-calculator',
     category: 'security',
+    offline: true,
     size: { w: 1, h: 1 },
     css: 'tools/file-hash-calculator/tool.css',
   },

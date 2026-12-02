@@ -30,8 +30,10 @@ Hosting: GitHub Pages, custom domain in `CNAME`. ES modules need http(s); use on
 ## Offline package build and publishing
 
 Run `python3 scripts/build_offline_preview.py` to generate `offline-preview/index.html`, one
-standalone HTML file per registered tool and `offline-tools.zip`. The pages inline their CSS and
-JavaScript and link to each other using flat relative HTML links. Each tool's `offline` flag in
-`tools/config.js` controls its status label. The `Publish offline package` workflow copies these
-files to `offline/` in the public `sysadminsuite-data` repository when relevant changes reach
-`main`. It requires the `DATA_REPO_DEPLOY_KEY` Actions secret in this repository.
+standalone HTML file per registered tool, a copy of `LICENSE` and `offline-tools.zip`. Each HTML
+file includes the license text and identifies itself as a generated, modified offline version
+with a GitHub source link. The pages inline their CSS and JavaScript and link to each other using
+flat relative HTML links. Each tool's `offline` flag in `tools/config.js` controls its status label.
+The `Publish offline package` workflow copies these files to `offline/` in the public
+`sysadminsuite-data` repository when relevant changes reach `main`. It requires the
+`DATA_REPO_DEPLOY_KEY` Actions secret in this repository.

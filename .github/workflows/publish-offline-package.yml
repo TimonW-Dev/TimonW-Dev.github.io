@@ -7,6 +7,7 @@ on:
       - 'assets/css/base.css'
       - 'assets/css/tiles.css'
       - 'assets/js/theme.js'
+      - 'LICENSE'
       - 'tools/**'
       - 'scripts/build_offline_preview.py'
       - '.github/workflows/publish-offline-package.yml'

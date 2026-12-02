@@ -9,6 +9,18 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "offline-preview"
+REPOSITORY_URL = "https://github.com/TimonW-Dev/TimonW-Dev.github.io"
+LICENSE_STYLES = """
+.offline-license summary { cursor: pointer; }
+.offline-license pre {
+  max-width: 100%;
+  max-height: 24rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .78rem;
+}
+"""
 
 
 def read_source(relative_path):
@@ -97,7 +109,14 @@ def document(title, styles, theme_script, body, app_script=""):
 """
 
 
-def build_tool(slug, offline, base_styles, theme_script):
+def license_details(license_text):
+    return f"""<details class="offline-license">
+      <summary>Apache License 2.0 (full text)</summary>
+      <pre>{escape(license_text)}</pre>
+    </details>"""
+
+
+def build_tool(slug, offline, base_styles, theme_script, license_text, copyright_notice):
     source = read_source(f"tools/{slug}/tool.js")
     title = field_value(source, "title")
     description = field_value(source, "description")
@@ -115,6 +134,7 @@ def build_tool(slug, offline, base_styles, theme_script):
         status_note = ""
     status_class = "works-offline" if offline else "requires-internet"
     status_label = "Works offline" if offline else "Requires internet"
+    source_url = f"{REPOSITORY_URL}/blob/main/tools/{slug}/tool.js"
 
     body = f"""  <header>
     <a class="logo" href="index.html">sysadminsuite.com</a>
@@ -128,6 +148,10 @@ def build_tool(slug, offline, base_styles, theme_script):
     <div id="tool-body" class="tile tool-page-body body"></div>
   </main>
   <footer>
+    <p>Generated and modified offline version of {escape(title)}. Source:
+      <a href="{escape(source_url)}">GitHub</a>.</p>
+    <p>{escape(copyright_notice)}. Licensed under the Apache License, Version 2.0.</p>
+    {license_details(license_text)}
     <p>Use at your own risk. No warranty; liability is excluded to the extent permitted by law.</p>
   </footer>"""
     return {
@@ -140,6 +164,13 @@ def build_tool(slug, offline, base_styles, theme_script):
 
 def main():
     config = read_source("tools/config.js")
+    license_text = read_source("LICENSE")
+    copyright_notice = next(
+        (line.strip() for line in license_text.splitlines() if line.strip().startswith("Copyright ")),
+        None,
+    )
+    if not copyright_notice:
+        raise ValueError("Could not find a copyright notice in LICENSE")
     configured = configured_tools(config)
     if not configured:
         raise ValueError("No registered tools found in tools/config.js")
@@ -147,10 +178,11 @@ def main():
     base_styles = "\n".join((
         read_source("assets/css/base.css"),
         read_source("assets/css/tiles.css"),
+        LICENSE_STYLES,
     ))
     theme_script = inline_safe(read_source("assets/js/theme.js"), "script")
     tools = [
-        (slug, build_tool(slug, offline, base_styles, theme_script))
+        (slug, build_tool(slug, offline, base_styles, theme_script, license_text, copyright_notice))
         for slug, offline in configured
     ]
 
@@ -176,10 +208,15 @@ def main():
     </div>
   </main>
   <footer>
+    <p>Generated and modified offline index for sysadminsuite.com. Source:
+      <a href="{REPOSITORY_URL}">GitHub</a>.</p>
+    <p>{escape(copyright_notice)}. Licensed under the Apache License, Version 2.0.</p>
+    {license_details(license_text)}
     <p>Use at your own risk. No warranty; liability is excluded to the extent permitted by law.</p>
   </footer>"""
 
     OUTPUT.mkdir(exist_ok=True)
+    (OUTPUT / "LICENSE").write_text(license_text, encoding="utf-8")
     (OUTPUT / "index.html").write_text(
         document("Offline preview", base_styles, theme_script, index_body),
         encoding="utf-8",
@@ -189,6 +226,7 @@ def main():
 
     archive_paths = [OUTPUT / "index.html"]
     archive_paths.extend(OUTPUT / f"{slug}.html" for slug, _ in tools)
+    archive_paths.append(OUTPUT / "LICENSE")
     with zipfile.ZipFile(
         OUTPUT / "offline-tools.zip",
         "w",
