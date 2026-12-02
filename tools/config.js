@@ -34,6 +34,12 @@ export const tools = [
     css: 'tools/chmod-simulator/tool.css',
   },
   {
+    name: 'unix-epoch-converter',
+    category: 'calculators',
+    size: { w: 2, h: 1 },
+    css: 'tools/unix-epoch-converter/tool.css',
+  },
+  {
     name: 'nato-phonetic-alphabet',
     category: 'phonetic-alphabets',
     offline: true,
@@ -62,11 +68,23 @@ export const tools = [
     css: 'tools/port-lookup/tool.css',
   },
   {
+    name: 'subnet-calculator',
+    category: 'network',
+    size: { w: 2, h: 1 },
+    css: 'tools/subnet-calculator/tool.css',
+  },
+  {
     name: 'cve-lookup',
     category: 'security',
     offline: false,
     size: { w: 1, h: 1 },
     css: 'tools/cve-lookup/tool.css',
+  },
+  {
+    name: 'file-hash-calculator',
+    category: 'security',
+    size: { w: 1, h: 1 },
+    css: 'tools/file-hash-calculator/tool.css',
   },
   {
     name: 'base64',

@@ -31,13 +31,37 @@
 .chmod-terminal-label {
   grid-column: 1 / -1;
 }
-.chmod-directory-option {
+.chmod-directory-option,
+.chmod-checkbox-option {
   display: inline-flex;
   align-items: center;
   gap: .25rem;
 }
-.chmod-directory-option input {
+.chmod-directory-option input,
+.chmod-checkbox-option input {
   margin: 0;
+}
+.chmod-advanced-row {
+  display: flex;
+  align-items: center;
+}
+.chmod-special-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  margin: 0;
+  padding: .5rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.chmod-special-bits[hidden] {
+  display: none;
+}
+.chmod-special-bits legend {
+  padding: 0 .25rem;
+  font-size: .8rem;
+  color: var(--muted);
 }
 .chmod-terminal-value {
   min-width: 0;

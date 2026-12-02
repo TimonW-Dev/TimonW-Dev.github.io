@@ -1,0 +1,166 @@
+.epoch-converter {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.epoch-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.epoch-live-label {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.epoch-live-value {
+  font-family: ui-monospace, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.epoch-live-actions {
+  display: flex;
+  gap: .4rem;
+  margin-left: auto;
+}
+
+.epoch-btn {
+  padding: .3rem .6rem;
+  font-size: .85rem;
+}
+
+.epoch-btn-secondary,
+.epoch-copy {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.epoch-btn-secondary:hover,
+.epoch-copy:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.epoch-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: .75rem;
+}
+
+.epoch-field-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: end;
+}
+
+.epoch-field {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.epoch-field input,
+.epoch-field select {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .5rem .7rem;
+}
+
+.epoch-field input[type="text"] {
+  font-family: ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.epoch-field input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.epoch-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.epoch-status[data-state="error"] {
+  color: var(--danger-text);
+}
+
+.epoch-outputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: .5rem;
+  margin: 0;
+}
+
+.epoch-output-row {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .55rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.epoch-output-row dt {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.epoch-output-row dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.epoch-output-value {
+  font-family: ui-monospace, monospace;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.epoch-copy {
+  flex-shrink: 0;
+  padding: .2rem .45rem;
+  font-size: .78rem;
+}
+
+.epoch-copy:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+  .epoch-field-group {
+    grid-template-columns: 1fr;
+  }
+
+  .epoch-live-actions {
+    margin-left: 0;
+  }
+}

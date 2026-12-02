@@ -22,4 +22,5 @@ Stack: plain HTML, CSS, JavaScript (ES modules). No frameworks, build step or de
 - Give every input an `aria-label` or `<label>`; keep it keyboard usable and responsive on narrow screens.
 - Never write the contact email or personal data into HTML/JS; use `assets/js/contact.js`.
 - No cookies, trackers, CDNs or third-party scripts.
+- Any reused code or asset must be compatible with Apache License 2.0; preserve its copyright and license notices and document separate third-party licensing where required.
 - UI language is English. Keep code small; comment only where unclear.
