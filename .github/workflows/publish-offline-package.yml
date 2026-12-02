@@ -1,0 +1,80 @@
+name: Publish offline package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/css/base.css'
+      - 'assets/css/tiles.css'
+      - 'assets/js/theme.js'
+      - 'tools/**'
+      - 'scripts/build_offline_preview.py'
+      - '.github/workflows/publish-offline-package.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-offline-package
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check deploy key
+        env:
+          DATA_REPO_DEPLOY_KEY: ${{ secrets.DATA_REPO_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DATA_REPO_DEPLOY_KEY" ]; then
+            echo "::error::Add DATA_REPO_DEPLOY_KEY to this repository's Actions secrets."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build standalone HTML files and ZIP
+        run: python scripts/build_offline_preview.py
+
+      - uses: actions/checkout@v4
+        with:
+          repository: TimonW-Dev/sysadminsuite-data
+          ref: main
+          path: data-repo
+          ssh-key: ${{ secrets.DATA_REPO_DEPLOY_KEY }}
+          fetch-depth: 0
+
+      - name: Publish files to the data repository
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          source = Path("offline-preview")
+          target = Path("data-repo/offline")
+          target.mkdir(parents=True, exist_ok=True)
+
+          for existing in target.iterdir():
+              if existing.is_file() and (existing.suffix == ".html" or existing.name == "offline-tools.zip"):
+                  existing.unlink()
+          for generated in source.iterdir():
+              if not generated.is_file():
+                  raise RuntimeError(f"Unexpected generated output: {generated}")
+              shutil.copy2(generated, target / generated.name)
+          PY
+          git -C data-repo config user.name "github-actions[bot]"
+          git -C data-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C data-repo add -A -- offline
+          if git -C data-repo diff --cached --quiet -- offline; then
+            echo "Offline package is already up to date."
+          else
+            git -C data-repo commit -m "chore(offline): publish standalone tool downloads"
+            git -C data-repo push origin HEAD:main
+          fi

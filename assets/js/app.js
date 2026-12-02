@@ -4,6 +4,7 @@ import { initContact } from './contact.js';
 import { categories, loadAll, toolUrl } from './tools.js';
 import { readList, writeList } from './local-state.js';
 import { enableReorder } from './reorder.js';
+import { downloadOfflineFile } from './offline-download.js';
 
 const FAVORITES_KEY = 'sas-favorites';
 const COLLAPSED_KEY = 'sas-collapsed';
@@ -193,6 +194,10 @@ function filter(value) {
 
 initConsent();
 initContact();
+const downloadAll = document.getElementById('download-all-offline');
+const downloadStatus = document.getElementById('overview-download-status');
+downloadAll.addEventListener('click', () =>
+  downloadOfflineFile('offline-tools.zip', downloadAll, downloadStatus));
 const searchInput = document.getElementById('search');
 initSearch(searchInput, filter);
 searchInput.addEventListener('keydown', (event) => {

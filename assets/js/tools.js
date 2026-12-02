@@ -37,6 +37,7 @@ export async function loadTool(entry) {
       name: entry.name,
       category: entry.category,
       size,
+      offline: entry.offline,
       page: entry.page,
       css: entry.css,
     };

@@ -19,6 +19,7 @@
         <time id="site-time"></time>
       </div>
     </div>
+    <div class="header-download-slot" aria-hidden="true"></div>
     <details class="display-settings">
       <summary aria-label="Date and time settings" title="Date and time settings">⚙</summary>
       <div class="settings-menu">
@@ -36,11 +37,23 @@
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="./">← Overview</a> <span id="tool-category"></span>
     </nav>
-    <h1 id="tool-title">Loading…</h1>
+    <div class="tool-title-row">
+      <h1 id="tool-title">Loading…</h1>
+      <button id="download-offline-tool" class="offline-download-icon" type="button" hidden
+        aria-label="Download this tool as a standalone HTML file"
+        data-tooltip="Download this tool as a standalone HTML file">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+          <path d="M5 17v3h14v-3"></path>
+        </svg>
+      </button>
+    </div>
+    <p id="tool-download-status" class="download-status" role="status" aria-live="polite"></p>
     <p id="tool-desc" class="desc"></p>
     <div id="tool-body" class="tile tool-page-body body"></div>
   </main>
   <footer>
+    <a href="pages/downloads.html">Offline downloads</a>
     <a href="pages/imprint.html">Imprint</a>
     <a href="pages/privacy.html">Privacy</a>
     <a href="pages/terms.html">Terms</a>
