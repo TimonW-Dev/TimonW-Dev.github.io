@@ -2,7 +2,7 @@
 
 sysadminsuite.com is a compact collection of practical IT tools for everyday use in system administration, infrastructure work, and technical operations. The project brings together small but useful helpers in one simple overview so common tasks can be solved quickly without switching between multiple websites or manual calculations.
 
-The project is intentionally lightweight: it is built with plain HTML, CSS, and JavaScript only, without frameworks, build steps, or external dependencies. That keeps it fast to load, easy to run locally, and straightforward to extend.
+The project is intentionally lightweight: the site uses plain HTML, CSS, and JavaScript without frameworks or npm dependencies. Deployment uses a small Python build to generate static SEO pages; routine local development does not require running that build.
 
 ## Overview
 
@@ -34,26 +34,51 @@ The project focuses on the following principles:
 
 This makes it valuable for sysadmins, developers, students, and anyone who regularly works with technical values and quick conversions.
 
-## Project structure
+## Repository map
 
-- [index.html](index.html): main overview page with all available tools
-- [tool.html](tool.html): shared page for individual tool views
-- [tools/](tools/): tool implementations and related logic
-- [assets/](assets/): shared styles and frontend scripts
-- [pages/](pages/): legal and informational pages
-- [docs/](docs/): project documentation and guidance
+| Location | Purpose |
+| --- | --- |
+| `index.html` | Main overview: tool tiles, search, favorites and the all-tools offline download button |
+| `tool.html` | Shared source shell for the Live Server tool preview and generated production tool pages |
+| `tools/config.js` | Tool/category registration, display order, tile size, optional CSS and offline capability flag |
+| `tools/<name>/tool.js` | Tool title, description, search tags and browser-side tool implementation |
+| `tools/<name>/tool.css` | Optional styles used only by that tool |
+| `tools/catalog.json` | Additional visible SEO explanations for generated tool pages |
+| `assets/css/`, `assets/js/` | Shared site styles and browser functionality |
+| `pages/` | Downloads, API disclosure and legal/information pages |
+| `scripts/build_site.py` | Generates and validates the deployable SEO site in `dist/` |
+| `scripts/build_offline_preview.py` | Generates standalone offline-download HTML files and a ZIP in `offline-preview/` |
+| `.github/workflows/` | GitHub Actions for the Pages site and offline-package publishing |
+| `docs/` | Architecture and contributor/tool-development guidance |
+| `404.html`, `CNAME`, `robots.txt` | GitHub Pages error page, custom-domain setting and crawler rules; the build generates the sitemap |
+| `dist/`, `offline-preview/` | Generated local output; ignored by Git and not edited or committed |
 
-Each tool is kept as a small, self-contained module and is registered in the central configuration so the overview stays consistent and easy to maintain.
+Tool modules are registered in `tools/config.js`. The tool slug is also used for its folder and URL. See [docs/architecture.md](docs/architecture.md) for how source files, generated pages, workflows and the data repository fit together, and [docs/tool-guide.md](docs/tool-guide.md) for adding a tool.
 
 ## Run locally
 
-This is a static frontend, so it can be opened directly in a browser. For local development, the VS Code Live Server extension is a convenient option, for example, for further development:
+This is a static frontend with JavaScript ES modules, so serve it over HTTP during development rather than opening files with `file://`. Use the VS Code Live Server extension:
 
 - open the project in VS Code
 - start Live Server
 - visit http://127.0.0.1:5500/
 
-If you do not use Live Server, opening [index.html](index.html) in a browser is also enough for basic use.
+Normal development continues against the source tree and the quick `tool.html?name=...` Live Server preview; no extra local build is required. Pull requests are automatically checked by the static-site build. To inspect the generated production routes locally, optionally run `python3 scripts/build_site.py` and open `http://127.0.0.1:5500/dist/`.
+
+## Site build and deployment
+
+The source files in this repository are authoritative. The `Build and deploy site` workflow builds `dist/` on pull requests targeting `main` and validates the generated pages, but does not publish pull requests. A push to `main` builds and deploys that output to GitHub Pages; a manual workflow run deploys only when run on `main`. Generated production URLs use `/tools/<name>/`, while `tool.html?name=<name>` remains the quick development preview. The repository's Pages source must be set to **GitHub Actions**.
+
+## Offline downloads and data repository
+
+The [Offline downloads page](pages/downloads.html) offers the ZIP containing all tools and individual standalone HTML downloads. The home page and each tool page also provide download buttons. The files are generated from the registered tool modules, shared/tool CSS, theme script and `LICENSE`; each HTML file is self-contained and can be opened locally. Tools marked `offline: true` in `tools/config.js` work without a network connection. Other tools are included too, but are labeled as requiring internet access because they need external data or links.
+
+The public [sysadminsuite-data repository](https://github.com/TimonW-Dev/sysadminsuite-data) serves two kinds of files: datasets under [`data/`](https://github.com/TimonW-Dev/sysadminsuite-data/tree/main/data) and generated downloads under [`offline/`](https://github.com/TimonW-Dev/sysadminsuite-data/tree/main/offline).
+
+- `data/`: public JSON datasets used by network tools such as MAC Vendor Lookup and Port Lookup. The tools request relevant dataset files from the browser; see [pages/apis.html](pages/apis.html) for the contacted hosts and data disclosures.
+- `offline/`: generated individual tool HTML files and `offline-tools.zip`, fetched when a user clicks a download button. Tool input is not included in these download requests.
+
+The `Publish offline package` workflow builds the files from this repository and publishes them to `sysadminsuite-data/offline/` after relevant changes reach `main` (or on a manual run on `main`). It uses the repository Actions secret `DATA_REPO_DEPLOY_KEY` to write to the data repository. This is separate from the GitHub Pages site deployment. See [docs/architecture.md](docs/architecture.md) for the end-to-end flow.
 
 ## Contributing
 

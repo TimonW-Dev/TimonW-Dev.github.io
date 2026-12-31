@@ -8,8 +8,8 @@ initConsent();
 initContact();
 initToolSearch(document.getElementById('tool-search'), document.getElementById('tool-search-results'));
 
-const name = new URLSearchParams(location.search).get('name');
-const entry = tools.find((t) => t.name === name);
+const name = document.body.dataset.toolName || new URLSearchParams(location.search).get('name');
+const entry = tools.find((tool) => tool.name === name);
 const title = document.getElementById('tool-title');
 const desc = document.getElementById('tool-desc');
 const crumb = document.getElementById('tool-category');

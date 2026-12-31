@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tool – sysadminsuite.com</title>
+  <meta name="description" content="Interactive system administration tools.">
+  <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/tiles.css">
   <script src="assets/js/theme.js"></script>
 </head>
-<body data-root="">
+<body data-root="" data-tool-page-base="tool.html?name=" data-tool-name="">
   <header>
     <a class="logo" href="./">sysadminsuite.com</a>
     <div class="header-preferences">
@@ -51,6 +53,7 @@
     <p id="tool-download-status" class="download-status" role="status" aria-live="polite"></p>
     <p id="tool-desc" class="desc"></p>
     <div id="tool-body" class="tile tool-page-body body"></div>
+    <!-- TOOL_SEO_CONTENT -->
   </main>
   <footer>
     <a href="pages/downloads.html">Offline downloads</a>

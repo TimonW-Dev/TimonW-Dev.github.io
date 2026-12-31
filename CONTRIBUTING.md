@@ -4,12 +4,14 @@ Thanks for your interest in contributing to sysadminsuite.com! Fork the repo, cr
 
 ### Adding a tool
 
-Copy `tools/_template/` to `tools/<name>/`, edit `tool.js`, and add `{ name, category, size }` to `tools/config.js`. Use a lowercase kebab-case name slug. The default page, `tool.html?name=<name>`, is automatic; add optional `page` and `css` paths only if your tool needs a custom page or stylesheet. See the [tool guide](docs/tool-guide.md).
+Copy `tools/_template/` to `tools/<name>/`, edit `tool.js`, and add `{ name, category, size }` to `tools/config.js`. Use a lowercase kebab-case name slug. Add matching explanatory copy under that tool's `seo.sections` in `tools/catalog.json`; the deployment build creates its static `/tools/<name>/` page. The shared `tool.html?name=<name>` page remains the quick Live Server preview. See the [tool guide](docs/tool-guide.md).
 
 ### A few project guidelines
 
-- Use plain HTML, CSS and JS (ES modules)—no frameworks, build step or dependencies.
-- By default, each tool gets one tile and uses the shared standard page. A custom `index.html` and `tool.css` are optional; custom pages should use `assets/js/tool-page.js` to render the tool module.
+- Use plain HTML, CSS and JS (ES modules)—no frameworks or npm dependencies. A Python build creates static pages for deployment; running it locally is optional.
+- The Pages workflow builds and validates the generated routes on pull requests; routine tool changes do not require a separate local build. The generated `dist/` output is not committed.
+- Generated tool pages share `tool.html` as their source shell. The home, downloads and legal pages still have separately maintained headers/footers. The full terms text is only in `pages/terms.html`; the short footer disclaimer is repeated in `index.html`, `tool.html` and `pages/downloads.html`.
+- Each tool gets one tile and a generated static page from the shared `tool.html` shell. Do not add a custom `index.html` to a registered tool directory. A `tool.css` is optional.
 - Keep tool-specific JavaScript in `tools/<name>/tool.js` and tool-specific styles in `tools/<name>/tool.css`, registering the stylesheet with `css` in `tools/config.js`. Do not add files under `assets/js/` or rules to global CSS for logic or styles used only by one tool or category, unless deliberately establishing a documented reusable component standard. Add shared JavaScript or global CSS only for functionality or styles genuinely reused across the site, multiple independent tools, or an intentionally standardized shared component.
 - Use the shared `.tool-info` class from `assets/css/tiles.css` for inline information icons. Place it next to the content it explains and provide a concise `title`, matching `aria-label`, `role="img"`, and `tabindex="0"` for hover and keyboard focus.
 - Prefer local computation.

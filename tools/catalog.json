@@ -1,0 +1,295 @@
+{
+  "tools": [
+    {
+      "name": "work-time-calculator",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Plan the rest of your workday",
+            "paragraphs": [
+              "Enter your work start time, the breaks you have taken or plan to take, and your daily working-time target. The calculator estimates your finish time and remaining work duration.",
+              "Use the result as a practical timesheet aid. Check your workplace rules and recorded hours when the result is used for payroll or compliance."
+            ]
+          },
+          {
+            "heading": "Calculate working time",
+            "paragraphs": [
+              "The calculation adds the target amount of working time to the start time and accounts for the break periods entered in the tool. Review the inputs when your schedule crosses midnight or has unusual breaks.",
+              "All calculations run in your browser. The values are not sent to a server."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "number-base-converter",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Convert between number bases",
+            "paragraphs": [
+              "Enter an integer in decimal (base 10), binary (base 2) or hexadecimal (base 16). The other representations update as you type, making it easy to compare values used in programming and system administration.",
+              "For example, decimal 255 is binary 11111111 and hexadecimal FF. A leading minus sign is supported."
+            ]
+          },
+          {
+            "heading": "Input rules",
+            "paragraphs": [
+              "Binary input accepts only 0 and 1, decimal input accepts digits, and hexadecimal input accepts 0–9 and A–F. The converter handles whole integers rather than fractional values.",
+              "Conversion happens locally in your browser and does not require an external service."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "chmod-simulator",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Understand Linux file permissions",
+            "paragraphs": [
+              "The simulator shows the relationship between chmod octal digits and symbolic read, write and execute permissions for owner, group and others. Change the digits or toggle permissions to see the equivalent representation.",
+              "For example, 755 means the owner can read, write and execute, while group and others can read and execute."
+            ]
+          },
+          {
+            "heading": "Special permission bits",
+            "paragraphs": [
+              "The interface also covers setuid, setgid and the sticky bit. These special bits affect how executables run or how files may be removed from shared directories, so understand their effect before applying them.",
+              "This is an explanatory simulator; it does not change permissions on your computer."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "unix-epoch-converter",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Convert Unix timestamps and dates",
+            "paragraphs": [
+              "Unix time represents the elapsed time since 1970-01-01 00:00:00 UTC. Paste a timestamp to see its date and time, or enter a date to calculate the corresponding epoch value.",
+              "The converter supports seconds and common sub-second units such as milliseconds, microseconds and nanoseconds. It can also help identify the unit of a timestamp."
+            ]
+          },
+          {
+            "heading": "UTC and local time",
+            "paragraphs": [
+              "The same instant can be displayed in UTC or in your browser's local time zone. Use UTC when comparing logs from different systems to avoid confusion caused by local offsets or daylight-saving changes.",
+              "Conversion is performed in the browser without sending timestamps elsewhere."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "nato-phonetic-alphabet",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Spell letters clearly over radio or phone",
+            "paragraphs": [
+              "The NATO phonetic alphabet assigns a distinct spoken word to each letter, helping people communicate names, identifiers and codes when audio is unclear. It is also known as the International Radiotelephony Spelling Alphabet.",
+              "Examples include Alpha for A, Bravo for B, Charlie for C and Zulu for Z."
+            ]
+          },
+          {
+            "heading": "Look up a letter",
+            "paragraphs": [
+              "Browse the alphabet to find the corresponding word, or use the tool's search to jump to a letter or spelling word. The reference works offline after the page loads."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "swiss-telephone-alphabet",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Spell names using the Swiss telephone alphabet",
+            "paragraphs": [
+              "The Swiss telephone alphabet pairs letters with familiar words to make spelling names and codes over a telephone more reliable. It provides a local alternative to the NATO spelling alphabet.",
+              "Browse the reference when confirming a letter, or search for a word to identify its matching letter."
+            ]
+          },
+          {
+            "heading": "A quick lookup reference",
+            "paragraphs": [
+              "The alphabet is available directly in the page and works offline after loading. It is intended as a lookup aid; for formal or operational communication, follow the spelling standard used by the organization you are contacting."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "mac-vendor-lookup",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Identify a network hardware vendor",
+            "paragraphs": [
+              "A MAC address contains a manufacturer-assigned prefix, commonly called an OUI. Enter a MAC address to look up the organization associated with that prefix in the vendor registry.",
+              "The lookup identifies an address allocation, not necessarily the company that assembled a finished device or the current owner of the hardware."
+            ]
+          },
+          {
+            "heading": "What data is looked up",
+            "paragraphs": [
+              "The tool requests vendor data for the address prefix and performs the lookup in your browser. The complete MAC address is not needed to identify the manufacturer prefix.",
+              "A locally administered or randomized MAC address may not map to a vendor. The lookup requires an internet connection."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "port-lookup",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Find a registered network service port",
+            "paragraphs": [
+              "Search by port number or service name to view IANA service-name and transport-protocol assignments. Results can help identify common TCP, UDP and other registered port uses.",
+              "For example, a lookup can distinguish a registered service name from a guess based only on a port number."
+            ]
+          },
+          {
+            "heading": "Registered ports are not proof of traffic",
+            "paragraphs": [
+              "A port assignment is a registry reference, not evidence that a particular host is running that service. Administrators may configure software to use different ports, and an open port must be verified on the system itself.",
+              "The lookup loads registry data from the documented service and therefore requires an internet connection."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "subnet-calculator",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Calculate IPv4 subnet details",
+            "paragraphs": [
+              "Enter an IPv4 address with a CIDR prefix, such as 192.168.1.34/24, to calculate the network address, subnet mask, broadcast address, wildcard mask and address counts.",
+              "For that example, the network is 192.168.1.0, the subnet mask is 255.255.255.0 and the broadcast address is 192.168.1.255."
+            ]
+          },
+          {
+            "heading": "Plan and check address ranges",
+            "paragraphs": [
+              "Use the results to check whether an address belongs to the expected subnet and to understand the size of an IPv4 range. The calculator also handles prefix edge cases such as /31 and /32.",
+              "All calculations run locally in your browser. No IP address is sent to a network service."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "cve-lookup",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Search the CVE vulnerability records",
+            "paragraphs": [
+              "Enter a CVE identifier, such as CVE-2021-44228, or a keyword to open a search on the National Vulnerability Database (NVD) or CVE.org.",
+              "A CVE identifier is a reference to a publicly disclosed cybersecurity vulnerability. The record helps you find the authoritative entry and related details."
+            ]
+          },
+          {
+            "heading": "Verify vulnerability details",
+            "paragraphs": [
+              "Use the original record to check affected products, versions, references and publication details. A CVE match alone does not establish whether a particular system is affected; compare the advisory with your deployed versions and configuration.",
+              "Searches open the selected external registry and require an internet connection."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "file-hash-calculator",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Calculate a text hash locally",
+            "paragraphs": [
+              "Paste text to calculate its digest with common algorithms such as MD5, SHA-1, SHA-256 and SHA-512. Even a small change in the input produces a different digest.",
+              "Despite its name, this tool currently hashes text entered in the browser; it does not read a file from disk."
+            ]
+          },
+          {
+            "heading": "Use hashes for integrity checks",
+            "paragraphs": [
+              "Compare a calculated digest with a trusted reference to detect accidental changes. A matching hash is useful for integrity checks, but MD5 and SHA-1 should not be used where collision resistance or modern security is required.",
+              "The input is processed locally and is not uploaded."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "base64",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Encode and decode Base64 text",
+            "paragraphs": [
+              "Enter plain text to produce a Base64 representation, or enter Base64 text to decode it. The fields update as you type, which is useful when inspecting encoded values in configuration files and data formats.",
+              "Base64 is an encoding scheme, not encryption. It does not protect secrets or make data confidential."
+            ]
+          },
+          {
+            "heading": "Keep data local",
+            "paragraphs": [
+              "Encoding and decoding run in the browser and do not require a remote API. The browser's text encoding behavior applies, so this simple tool is best suited to ordinary text rather than arbitrary binary files."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "docker-cheatsheet",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Common Docker commands",
+            "paragraphs": [
+              "Use the reference to find Docker CLI examples for listing containers, following logs, opening a shell, building images and starting Compose services. Commands include common flags and placeholders so you can adapt them to a project.",
+              "For example, `docker ps -a` lists all containers, while `docker compose up -d` starts Compose services in the background."
+            ]
+          },
+          {
+            "heading": "Check commands before cleanup",
+            "paragraphs": [
+              "Cleanup operations such as `docker system prune` can remove unused resources. Options that remove volumes or all unused images have broader consequences; inspect what will be deleted before running them.",
+              "The full cheatsheet groups commands by containers, images, volumes, networks, Compose and cleanup."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "git-cheatsheet",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Everyday Git workflow",
+            "paragraphs": [
+              "Find commands for cloning a repository, checking status, staging changes, committing, fetching and pushing. The reference also covers branches, merges, pull requests and common troubleshooting steps.",
+              "A typical sequence is `git status`, `git add <file>`, `git commit -m \"message\"` and `git push`."
+            ]
+          },
+          {
+            "heading": "Use recovery commands carefully",
+            "paragraphs": [
+              "Commands such as reset, rebase and revert change commit history or working-tree state in different ways. Check the command's effect and whether commits have already been shared before choosing a recovery method.",
+              "The full reference explains common use cases and repository setup, and is available offline after the page loads."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

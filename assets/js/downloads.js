@@ -1,4 +1,4 @@
-import { loadAll, tools } from './tools.js';
+import { loadAll, tools, toolUrl } from './tools.js';
 import { downloadOfflineFile } from './offline-download.js';
 import { initConsent } from './consent.js';
 
@@ -49,7 +49,7 @@ async function loadDownloads() {
     actions.className = 'download-actions';
     const open = document.createElement('a');
     open.className = 'offline-download-button offline-open-button';
-    open.href = `../tool.html?name=${encodeURIComponent(tool.name)}`;
+    open.href = toolUrl(tool);
     open.textContent = 'Open tool';
     const download = document.createElement('button');
     download.type = 'button';

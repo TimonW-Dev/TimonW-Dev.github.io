@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://sysadminsuite.com/sitemap.xml
