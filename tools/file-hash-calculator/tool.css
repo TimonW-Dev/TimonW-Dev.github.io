@@ -30,27 +30,9 @@
 .file-hash-action,
 .file-hash-copy {
   width: auto;
-  padding: .4rem .75rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--accent);
-  font-size: .9rem;
 }
 .file-hash-action {
   align-self: flex-start;
-  font-weight: 400;
-}
-.file-hash-action:hover,
-.file-hash-copy:hover,
-.file-hash-action:focus-visible,
-.file-hash-copy:focus-visible {
-  border-color: var(--accent);
-}
-.file-hash-action:disabled,
-.file-hash-copy:disabled {
-  cursor: wait;
-  opacity: .7;
 }
 .file-hash-result {
   display: grid;

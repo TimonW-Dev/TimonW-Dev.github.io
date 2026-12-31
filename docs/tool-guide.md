@@ -14,6 +14,16 @@ tiles, dedicated tool pages, keyboard usage, narrow screens, and search.
 
 Tiles can be rendered twice on the overview (category and Favorites), so `render(el)` must not use fixed element ids.
 
+## Button and focus styles
+
+Use the shared classes from `assets/css/base.css` for consistent controls:
+
+- `.button` is the primary action (for example, calculate, download, or look up).
+- `.button.button--secondary` is a supporting action (for example, copy, open, add/remove, or settings).
+- Add `.button--icon` to either variant for compact icon-only actions; provide an accessible name with `aria-label` and/or `title`.
+
+Use primary buttons for each tool's main task and secondary buttons for supporting actions. Tile actions (open, favorite, and reorder), settings, theme, and download controls use secondary buttons except for download actions. Category disclosure controls intentionally remain text-style buttons. Shared hover behavior is defined in `assets/css/base.css`: primary buttons brighten; secondary buttons shift to the background color and accent border. Hover effects do not move or lift buttons. Use `title` for native tooltips instead of custom hover-only tooltips. Form fields and regular buttons share a 2.625rem minimum height. For shared buttons, keep tool-specific sizing/layout in the tool stylesheet, but do not redefine shared colors, borders, hover, focus, or disabled behavior. Inputs use the shared accent border as their focus indicator in both themes; buttons and links use the shared focus ring.
+
 Keep tools self-contained: tool-specific JavaScript belongs in `tools/<name>/tool.js`, and tool-specific styles belong in `tools/<name>/tool.css`, registered through `css` in `tools/config.js`. Do not add files under `assets/js/` or rules to `assets/css/base.css` or `assets/css/tiles.css` for logic or styles used only by one tool or category, unless deliberately establishing a documented reusable component standard. Add shared JavaScript or global CSS only for functionality or styles genuinely reused across the site, multiple independent tools, or an intentionally standardized shared component.
 
 Use the shared `.tool-info` class from `assets/css/tiles.css` for inline information icons. Place the icon next to the content it explains and provide a concise `title`, matching `aria-label`, `role="img"`, and `tabindex="0"` for hover and keyboard focus.
