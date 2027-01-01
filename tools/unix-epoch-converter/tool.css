@@ -4,58 +4,19 @@
   gap: .75rem;
 }
 
-.epoch-live {
+.epoch-live-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .5rem .75rem;
-  padding: .55rem .75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-}
-
-.epoch-live-label {
-  font-size: .85rem;
-  color: var(--muted);
-}
-
-.epoch-live-value {
-  font-family: ui-monospace, monospace;
-  font-size: 1.05rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-
-.epoch-live-actions {
-  display: flex;
   gap: .4rem;
-  margin-left: auto;
-}
-
-.epoch-btn {
-  padding: .3rem .6rem;
-  font-size: .85rem;
-}
-
-.epoch-btn-secondary,
-.epoch-copy {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-
-.epoch-btn-secondary:hover,
-.epoch-copy:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--text);
+  grid-column: 1 / -1;
 }
 
 .epoch-inputs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
   gap: .75rem;
+  align-items: start;
 }
 
 .epoch-field-group {
@@ -89,6 +50,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.epoch-field input.epoch-live-input {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .epoch-field input[aria-invalid="true"] {
   border-color: var(--danger);
 }
@@ -106,7 +72,7 @@
 
 .epoch-outputs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: .5rem;
   margin: 0;
 }
@@ -144,23 +110,14 @@
   min-width: 0;
 }
 
-.epoch-copy {
-  flex-shrink: 0;
-  padding: .2rem .45rem;
-  font-size: .78rem;
-}
+.epoch-copy { flex-shrink: 0; }
 
-.epoch-copy:disabled {
-  opacity: .45;
-  cursor: not-allowed;
+.tile:not(.tool-page-body) .epoch-inputs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 }
 
 @media (max-width: 500px) {
   .epoch-field-group {
     grid-template-columns: 1fr;
-  }
-
-  .epoch-live-actions {
-    margin-left: 0;
   }
 }

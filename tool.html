@@ -12,6 +12,11 @@
 <body data-root="">
   <header>
     <a class="logo" href="./">sysadminsuite.com</a>
+    <div class="header-download-slot" aria-hidden="true"></div>
+    <div class="search tool-search">
+      <input id="tool-search" type="search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off" aria-controls="tool-search-results" aria-expanded="false" aria-autocomplete="list">
+      <div id="tool-search-results" class="tool-search-results hidden" role="listbox" aria-label="Matching tools"></div>
+    </div>
     <div class="header-preferences">
       <div id="site-clock" class="site-clock" aria-live="off">
         <time id="site-date"></time>
@@ -19,19 +24,14 @@
         <time id="site-time"></time>
       </div>
     </div>
-    <div class="header-download-slot" aria-hidden="true"></div>
     <details class="display-settings">
-      <summary aria-label="Date and time settings" title="Date and time settings">⚙</summary>
+      <summary class="button button--secondary button--icon" aria-label="Date and time settings" title="Date and time settings">⚙</summary>
       <div class="settings-menu">
         <label><input id="show-date" type="checkbox" checked> Show date</label>
         <label><input id="show-time" type="checkbox" checked> Show time</label>
         <label><input id="show-seconds" type="checkbox" checked> Show seconds</label>
       </div>
     </details>
-    <div class="search tool-search">
-      <input id="tool-search" type="search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off" aria-controls="tool-search-results" aria-expanded="false" aria-autocomplete="list">
-      <div id="tool-search-results" class="tool-search-results hidden" role="listbox" aria-label="Matching tools"></div>
-    </div>
   </header>
   <main>
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -39,9 +39,9 @@
     </nav>
     <div class="tool-title-row">
       <h1 id="tool-title">Loading…</h1>
-      <button id="download-offline-tool" class="offline-download-icon" type="button" hidden
+      <button id="download-offline-tool" class="button button--secondary button--icon offline-download-icon" type="button" hidden
         aria-label="Download this tool as a standalone HTML file"
-        data-tooltip="Download this tool as a standalone HTML file">
+        title="Download this tool as a standalone HTML file">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
           <path d="M5 17v3h14v-3"></path>

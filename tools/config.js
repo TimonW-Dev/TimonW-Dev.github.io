@@ -41,6 +41,13 @@ export const tools = [
     css: 'tools/unix-epoch-converter/tool.css',
   },
   {
+    name: 'iso-calendar-week',
+    category: 'calculators',
+    offline: true,
+    size: { w: 1, h: 1 },
+    css: 'tools/iso-calendar-week/tool.css',
+  },
+  {
     name: 'nato-phonetic-alphabet',
     category: 'phonetic-alphabets',
     offline: true,

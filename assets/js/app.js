@@ -35,17 +35,17 @@ function buildTile(tool, isFavorite) {
   h.textContent = tool.title;
   const actions = document.createElement('div');
   actions.className = 'tile-actions';
-  const star = iconButton('tile-star', '☆');
+  const star = iconButton('button button--secondary button--icon tile-star', '☆');
   star.addEventListener('click', () => toggleFavorite(tool.name));
   const open = document.createElement('a');
-  open.className = 'open';
+  open.className = 'button button--secondary button--icon open';
   open.href = toolUrl(tool);
   open.textContent = '↗';
   open.title = `Open ${tool.title} on its own page`;
   open.setAttribute('aria-label', `Open ${tool.title} on its own page`);
   actions.append(star, open);
   if (isFavorite) {
-    const handle = iconButton('tile-handle', '⠿');
+    const handle = iconButton('button button--secondary button--icon tile-handle', '⠿');
     handle.title = `Reorder ${tool.title} with the left and right arrow keys`;
     handle.setAttribute('aria-label', handle.title);
     head.append(handle);

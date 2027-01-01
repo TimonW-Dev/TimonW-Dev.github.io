@@ -52,10 +52,6 @@
   color: var(--muted);
   font-size: .85rem;
 }
-.work-time-button {
-  padding: .3rem .55rem;
-  font-size: .85rem;
-}
 .work-time-period .work-time-input {
   grid-column: auto;
 }
@@ -67,15 +63,6 @@
 }
 .work-time-add {
   align-self: flex-start;
-}
-.work-time-remove {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-.work-time-remove:hover {
-  border-color: var(--accent);
-  color: var(--text);
 }
 .work-time-results {
   display: grid;

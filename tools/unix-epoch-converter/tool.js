@@ -16,6 +16,7 @@ const UNIT_NAMES = {
 };
 
 const MAX_DATE_MS = 8.64e15;
+const REFERENCE_TIMESTAMP = '2026-10-10T14:47:40+02:00';
 
 const relativeFormatter = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat
   ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
@@ -197,41 +198,27 @@ async function copyText(text, button) {
 
 export default {
   title: 'Unix Epoch Time Converter',
-  description: 'Convert between Unix timestamps and human-readable UTC or local dates.',
+  description: "Convert timestamps and dates; starts at the repository's first commit.",
   tags: ['unix', 'epoch', 'timestamp', 'time', 'date', 'utc', 'iso 8601', 'milliseconds', 'converter'],
   render(el) {
     const instanceId = ++instanceCount;
     const root = document.createElement('div');
     root.className = 'epoch-converter';
 
-    // Live current epoch bar
-    const liveBar = document.createElement('div');
-    liveBar.className = 'epoch-live';
+    const useNowButton = document.createElement('button');
+    useNowButton.type = 'button';
+    useNowButton.className = 'button';
+    useNowButton.textContent = 'Use current';
 
-    const liveLabel = document.createElement('span');
-    liveLabel.className = 'epoch-live-label';
-    liveLabel.textContent = 'Current Unix time';
-
-    const liveValue = document.createElement('code');
-    liveValue.className = 'epoch-live-value';
-    liveValue.setAttribute('aria-label', 'Current Unix timestamp in seconds');
+    const showLiveButton = document.createElement('button');
+    showLiveButton.type = 'button';
+    showLiveButton.className = 'button button--secondary';
+    showLiveButton.textContent = 'Show live';
+    showLiveButton.setAttribute('aria-pressed', 'false');
 
     const liveActions = document.createElement('div');
     liveActions.className = 'epoch-live-actions';
-
-    const useNowButton = document.createElement('button');
-    useNowButton.type = 'button';
-    useNowButton.className = 'epoch-btn';
-    useNowButton.textContent = 'Use now';
-
-    const copyNowButton = document.createElement('button');
-    copyNowButton.type = 'button';
-    copyNowButton.className = 'epoch-btn epoch-btn-secondary';
-    copyNowButton.textContent = 'Copy';
-    copyNowButton.setAttribute('aria-label', 'Copy current Unix timestamp');
-
-    liveActions.append(useNowButton, copyNowButton);
-    liveBar.append(liveLabel, liveValue, liveActions);
+    liveActions.append(useNowButton, showLiveButton);
 
     // Input controls
     const inputsGrid = document.createElement('div');
@@ -241,11 +228,12 @@ export default {
     const epochGroup = document.createElement('div');
     epochGroup.className = 'epoch-field-group';
 
+    const epochField = document.createElement('div');
+    epochField.className = 'epoch-field';
     const epochLabel = document.createElement('label');
-    epochLabel.className = 'epoch-field';
     const epochInputId = `epoch-ts-${instanceId}`;
     epochLabel.htmlFor = epochInputId;
-    epochLabel.append(document.createTextNode('Unix timestamp'));
+    epochLabel.textContent = 'Unix timestamp';
 
     const epochInput = document.createElement('input');
     epochInput.id = epochInputId;
@@ -256,7 +244,7 @@ export default {
     epochInput.placeholder = 'e.g. 1700000000';
     epochInput.setAttribute('aria-label', 'Unix timestamp');
     epochInput.setAttribute('aria-invalid', 'false');
-    epochLabel.append(epochInput);
+    epochField.append(epochLabel, epochInput);
 
     const unitLabel = document.createElement('label');
     unitLabel.className = 'epoch-field epoch-unit-field';
@@ -274,7 +262,7 @@ export default {
       unitSelect.append(option);
     }
     unitLabel.append(unitSelect);
-    epochGroup.append(epochLabel, unitLabel);
+    epochGroup.append(epochField, unitLabel, liveActions);
 
     // Human date input + timezone mode
     const dateGroup = document.createElement('div');
@@ -340,6 +328,17 @@ export default {
 
       const dt = document.createElement('dt');
       dt.textContent = title;
+      if (key === 'iso') {
+        const info = document.createElement('span');
+        const explanation = 'ISO 8601 uses T to separate date and time; Z means UTC.';
+        info.className = 'tool-info';
+        info.textContent = 'i';
+        info.title = explanation;
+        info.setAttribute('aria-label', explanation);
+        info.setAttribute('role', 'img');
+        info.tabIndex = 0;
+        dt.append(info);
+      }
 
       const dd = document.createElement('dd');
       const valueEl = document.createElement('span');
@@ -351,7 +350,7 @@ export default {
       if (copyable) {
         copyBtn = document.createElement('button');
         copyBtn.type = 'button';
-        copyBtn.className = 'epoch-copy';
+        copyBtn.className = 'button button--secondary epoch-copy';
         copyBtn.textContent = 'Copy';
         copyBtn.disabled = true;
         copyBtn.setAttribute('aria-label', `Copy ${title}`);
@@ -455,10 +454,56 @@ export default {
       updateFromEpoch();
     }
 
+    let liveTimerId = null;
+    let savedEpochState = null;
+
     function updateLiveClock() {
-      liveValue.textContent = String(Math.floor(Date.now() / 1000));
-      if (activeDate) {
-        rows.relative.valueEl.textContent = formatRelative(activeDate);
+      epochInput.value = formatEpochForUnit(Date.now(), unitSelect.value);
+      updateFromEpoch();
+    }
+
+    function toggleLiveClock() {
+      if (liveTimerId === null) {
+        savedEpochState = {
+          value: epochInput.value,
+          unit: unitSelect.value,
+          timezone: tzSelect.value,
+        };
+        epochInput.readOnly = true;
+        epochInput.classList.add('epoch-live-input');
+        dateInput.disabled = true;
+        unitSelect.disabled = true;
+        tzSelect.disabled = true;
+        useNowButton.disabled = true;
+        showLiveButton.textContent = 'Hide live';
+        showLiveButton.setAttribute('aria-pressed', 'true');
+        updateLiveClock();
+        liveTimerId = window.setInterval(() => {
+          if (!root.isConnected) {
+            window.clearInterval(liveTimerId);
+            liveTimerId = null;
+            return;
+          }
+          updateLiveClock();
+        }, 1000);
+      } else {
+        window.clearInterval(liveTimerId);
+        liveTimerId = null;
+        epochInput.readOnly = false;
+        epochInput.classList.remove('epoch-live-input');
+        dateInput.disabled = false;
+        unitSelect.disabled = false;
+        tzSelect.disabled = false;
+        useNowButton.disabled = false;
+        showLiveButton.textContent = 'Show live';
+        showLiveButton.setAttribute('aria-pressed', 'false');
+        if (savedEpochState) {
+          epochInput.value = savedEpochState.value;
+          unitSelect.value = savedEpochState.unit;
+          tzSelect.value = savedEpochState.timezone;
+          savedEpochState = null;
+        }
+        updateFromEpoch();
       }
     }
 
@@ -476,20 +521,12 @@ export default {
       }
     });
     useNowButton.addEventListener('click', setNow);
-    copyNowButton.addEventListener('click', () => copyText(liveValue.textContent, copyNowButton));
+    showLiveButton.addEventListener('click', toggleLiveClock);
 
-    root.append(liveBar, inputsGrid, status, outputs);
+    root.append(inputsGrid, status, outputs);
     el.append(root);
 
-    updateLiveClock();
-    setNow();
-
-    const timerId = window.setInterval(() => {
-      if (!root.isConnected) {
-        window.clearInterval(timerId);
-        return;
-      }
-      updateLiveClock();
-    }, 1000);
+    epochInput.value = String(Math.floor(Date.parse(REFERENCE_TIMESTAMP) / 1000));
+    updateFromEpoch();
   },
 };

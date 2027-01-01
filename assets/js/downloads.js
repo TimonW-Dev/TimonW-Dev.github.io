@@ -48,12 +48,12 @@ async function loadDownloads() {
     const actions = document.createElement('div');
     actions.className = 'download-actions';
     const open = document.createElement('a');
-    open.className = 'offline-download-button offline-open-button';
+    open.className = 'button button--secondary';
     open.href = `../tool.html?name=${encodeURIComponent(tool.name)}`;
     open.textContent = 'Open tool';
     const download = document.createElement('button');
     download.type = 'button';
-    download.className = 'offline-download-button';
+    download.className = 'button';
     download.textContent = 'Download HTML';
     download.dataset.download = '';
     download.disabled = !consentGranted;

@@ -22,22 +22,6 @@
 .port-lookup-form input {
   font-family: ui-monospace, monospace;
 }
-.port-lookup-form button {
-  padding: .45rem .7rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--accent);
-  cursor: pointer;
-}
-.port-lookup-form button:hover,
-.port-lookup-form button:focus-visible {
-  border-color: var(--accent);
-}
-.port-lookup-form button:disabled {
-  cursor: wait;
-  opacity: .7;
-}
 .port-lookup-form input[aria-invalid="true"] {
   border-color: var(--danger);
 }

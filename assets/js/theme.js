@@ -18,7 +18,7 @@
     if (!header) return;
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'theme-toggle';
+    button.className = 'button button--secondary button--icon theme-toggle';
 
     function update() {
       const light = root.dataset.theme === 'light';
