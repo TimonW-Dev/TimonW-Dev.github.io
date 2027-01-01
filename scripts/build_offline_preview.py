@@ -34,10 +34,10 @@ def inline_safe(source, tag):
 
 
 def field_value(source, field):
-    match = re.search(rf"^  {field}: '([^']*)',?$", source, re.MULTILINE)
+    match = re.search(rf'''^  {field}: (['"])(.*?)\1,?$''', source, re.MULTILINE)
     if not match:
         raise ValueError(f"Could not read tool {field} from its module")
-    return match.group(1)
+    return match.group(2)
 
 
 def make_tool_script(slug, source):
