@@ -1,4 +1,4 @@
-name: Publish offline package
+name: Publish offline tools to data repository
 
 on:
   push:
@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   publish:
+    name: Publish to sysadminsuite-data
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
