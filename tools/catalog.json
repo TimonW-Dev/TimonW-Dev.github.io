@@ -85,6 +85,27 @@
       }
     },
     {
+      "name": "iso-calendar-week",
+      "seo": {
+        "sections": [
+          {
+            "heading": "Find the ISO calendar week for any date",
+            "paragraphs": [
+              "Check the ISO 8601 week number for today's date or enter another date to find its calendar week. The result includes the ISO week-year and the Monday-to-Sunday date range.",
+              "ISO week numbering can differ from the calendar year near New Year's Day. For example, a date in early January can belong to the final ISO week of the previous year."
+            ]
+          },
+          {
+            "heading": "How ISO week numbers work",
+            "paragraphs": [
+              "ISO 8601 weeks start on Monday. Week 1 is the week that contains January 4, or equivalently the year's first Thursday. This rule keeps week numbers consistent across years.",
+              "The date is checked locally in your browser. No date is sent to a server, and the calendar week tool works offline after the page loads."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "name": "nato-phonetic-alphabet",
       "seo": {
         "sections": [
