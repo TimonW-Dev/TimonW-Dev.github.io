@@ -1,7 +1,7 @@
 // Central configuration for all tiles. Order of categories and tools = display order.
 // size.w: columns (1-4), size.h: rows (1-3). Tool logic lives in tools/<name>/tool.js.
 // offline: true only when the tool's functionality works without a network connection.
-// Optional page/css paths point to files relative to the site root.
+// Optional css paths point to files relative to the site root.
 export const categories = [
   { id: 'calculators', title: 'Calculators' },
   { id: 'phonetic-alphabets', title: 'Phonetic Alphabets' },

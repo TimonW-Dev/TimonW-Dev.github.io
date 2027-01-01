@@ -12,6 +12,8 @@ ES modules require a local server. Use **VS Code Live Server** at [http://127.0.
 2. Open the page with the browser tools (`openBrowserPage`, then `readPage` / `screenshotPage`) and check the console for errors.
 3. Run the checks below that apply to the changed pages and features.
 
+Routine tool development uses the source tree and `tool.html?name=<name>` preview; no static-site build is needed for each edit. The pull-request workflow builds and validates generated SEO pages. To inspect those output routes locally, optionally run `python3 scripts/build_site.py` and open `http://127.0.0.1:5500/dist/`.
+
 ## Checklist
 - **Home** (`/`): tiles render, no console errors, search works (also the `/` shortcut) and shows "No tools found" for no match.
 - **Consent**: with `localStorage` key `sas-consent` cleared, the dialog appears on the home page only; accepting stores it; the footer "Consent" link shows it again. After accepting, change text in a legal page (`pages/*.html`) and reload: the dialog returns with the "legal texts have changed" notice (restore the text afterwards).

@@ -1,4 +1,4 @@
-import { loadAll, tools } from './tools.js';
+import { loadAll, tools, toolUrl } from './tools.js';
 import { downloadOfflineFile } from './offline-download.js';
 import { initConsent } from './consent.js';
 

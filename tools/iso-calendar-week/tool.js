@@ -53,7 +53,7 @@ function formatDate(date) {
 
 export default {
   title: 'Calendar Week',
-  description: 'Current ISO 8601 calendar week; check any date on the tool page.',
+  description: 'Find the ISO 8601 calendar week for today or any date, including its Monday-to-Sunday date range.',
   tags: ['calendar', 'week', 'iso', 'iso 8601', 'date', 'week number'],
   render(el) {
     const today = new Date();

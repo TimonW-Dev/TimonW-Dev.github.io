@@ -2,12 +2,15 @@ import { categories, tools } from '../../tools/config.js';
 
 export function toolUrl(tool) {
   const root = document.body.dataset.root || '';
-  const page = tool.page || 'tool.html';
-  return `${root}${page}?name=${encodeURIComponent(tool.name)}`;
+  const pageBase = document.body.dataset.toolPageBase || 'tools/';
+  const name = encodeURIComponent(tool.name);
+  return pageBase.includes('?name=')
+    ? `${root}${pageBase}${name}`
+    : `${root}${pageBase}${name}/`;
 }
 
 export function categoryOf(id) {
-  return categories.find((c) => c.id === id);
+  return categories.find((category) => category.id === id);
 }
 
 function loadToolStyles(entry) {
