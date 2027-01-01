@@ -93,7 +93,7 @@ export default {
     periods.className = 'work-time-periods';
     const addButton = document.createElement('button');
     addButton.type = 'button';
-    addButton.className = 'work-time-add work-time-button';
+    addButton.className = 'button button--secondary work-time-add';
     addButton.textContent = 'Add period';
     const actions = document.createElement('div');
     actions.className = 'work-time-actions';
@@ -139,7 +139,7 @@ export default {
       }
       const removeButton = document.createElement('button');
       removeButton.type = 'button';
-      removeButton.className = 'work-time-remove work-time-button';
+      removeButton.className = 'button button--secondary work-time-remove';
       removeButton.textContent = 'Remove';
       removeButton.setAttribute('aria-label', `Remove time period ${index + 1}`);
       legend.append(legendTitle, removeButton);

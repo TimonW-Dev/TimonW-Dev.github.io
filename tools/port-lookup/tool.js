@@ -196,6 +196,7 @@ export default {
 
     const submit = document.createElement('button');
     submit.type = 'submit';
+    submit.className = 'button';
     submit.textContent = 'Look up';
 
     const status = document.createElement('p');

@@ -55,11 +55,8 @@
 .tile h3 { margin: 0; font-size: 1.05rem; }
 .tile-actions { display: flex; gap: .35rem; flex-shrink: 0; }
 .tile .open, .tile .tile-star, .tile .tile-handle {
-  text-decoration: none; font-size: 1.1rem; line-height: 1; font-weight: 400;
-  padding: .25rem .5rem; border: 1px solid var(--border); border-radius: 6px;
-  background: transparent; color: var(--accent);
+  font-size: 1.1rem; font-weight: 400;
 }
-.tile .open:hover, .tile .tile-star:hover, .tile .tile-handle:hover { border-color: var(--accent); }
 .tile .tile-star[aria-pressed="true"] { color: var(--favorite); border-color: var(--favorite); }
 .tile .tile-handle { margin-right: .5rem; color: var(--muted); }
 .tile-head h3 { flex: 1; min-width: 0; }
@@ -132,13 +129,6 @@
   margin-top: auto;
   justify-content: flex-end;
 }
-.offline-open-button {
-  background: transparent;
-  color: var(--accent);
-  border-color: var(--border);
-}
-.offline-open-button:hover { border-color: var(--accent); filter: none; }
-
 @media (max-width: 600px) {
   .download-tile { min-height: 190px; }
   .download-tile-title { padding-right: 0; padding-bottom: 2.75rem; }

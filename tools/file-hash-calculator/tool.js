@@ -125,7 +125,7 @@ export default {
     form.append(help);
     const calculate = document.createElement('button');
     calculate.type = 'submit';
-    calculate.className = 'file-hash-action';
+    calculate.className = 'button file-hash-action';
     calculate.textContent = 'Calculate hash';
     form.append(calculate);
 
@@ -138,7 +138,7 @@ export default {
     const resultAlgorithm = document.createElement('strong');
     const copyButton = document.createElement('button');
     copyButton.type = 'button';
-    copyButton.className = 'file-hash-copy';
+    copyButton.className = 'button button--secondary file-hash-copy';
     copyButton.textContent = 'Copy hash';
     copyButton.disabled = true;
     resultHeader.append(resultAlgorithm, copyButton);

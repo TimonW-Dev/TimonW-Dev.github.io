@@ -167,7 +167,7 @@ function renderCalculator(el, fullPage) {
   input.spellcheck = false;
   input.setAttribute('aria-invalid', 'false');
   label.append(input);
-  const submit = makeElement('button', '', 'Calculate');
+  const submit = makeElement('button', 'button', 'Calculate');
   submit.type = 'submit';
   form.append(label, submit);
 
@@ -211,7 +211,7 @@ function renderCalculator(el, fullPage) {
     parentInput.spellcheck = false;
     parentInput.setAttribute('aria-invalid', 'false');
     parentLabel.append(parentInput);
-    const splitButton = makeElement('button', '', 'Calculate subnet count');
+    const splitButton = makeElement('button', 'button', 'Calculate subnet count');
     splitButton.type = 'submit';
     parentForm.append(parentLabel, splitButton);
 
@@ -303,7 +303,7 @@ function renderCalculator(el, fullPage) {
     if (pageCount > 1) {
       const navigation = makeElement('nav', 'subnet-calculator-page-navigation');
       navigation.setAttribute('aria-label', 'Subnet range pages');
-      const previous = makeElement('button', '', 'Previous');
+      const previous = makeElement('button', 'button button--secondary', 'Previous');
       previous.type = 'button';
       previous.disabled = currentPage === 1;
       previous.addEventListener('click', () => {
@@ -316,7 +316,7 @@ function renderCalculator(el, fullPage) {
         'subnet-calculator-page-indicator',
         `Page ${currentPage.toLocaleString('en-US')} of ${pageCount.toLocaleString('en-US')}`
       );
-      const next = makeElement('button', '', 'Next');
+      const next = makeElement('button', 'button button--secondary', 'Next');
       next.type = 'button';
       next.disabled = currentPage === pageCount;
       next.addEventListener('click', () => {
@@ -333,7 +333,7 @@ function renderCalculator(el, fullPage) {
       pageInput.max = String(pageCount);
       pageInput.value = String(currentPage);
       pageInput.setAttribute('aria-label', `Page number, from 1 to ${pageCount.toLocaleString('en-US')}`);
-      const go = makeElement('button', '', 'Go');
+      const go = makeElement('button', 'button button--secondary', 'Go');
       go.type = 'button';
       const pageError = makeElement('span', 'subnet-calculator-page-error');
       pageError.setAttribute('role', 'status');

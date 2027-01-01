@@ -81,6 +81,7 @@ function show(changed = false) {
     link('pages/apis.html', 'APIs'), link('pages/imprint.html', 'Imprint'));
   const ok = document.createElement('button');
   ok.type = 'button';
+  ok.className = 'button';
   ok.textContent = 'I understand';
   ok.addEventListener('click', async () => {
     ok.disabled = true;

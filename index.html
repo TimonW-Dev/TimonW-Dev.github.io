@@ -13,6 +13,19 @@
 <body data-root="" data-tool-page-base="tool.html?name=">
   <header>
     <a class="logo" href="./">sysadminsuite.com</a>
+    <div class="header-download-slot">
+      <button id="download-all-offline" class="button button--secondary button--icon offline-download-icon" type="button"
+        aria-label="Download all tools as a ZIP"
+        title="Download the complete offline site as a ZIP">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+          <path d="M5 17v3h14v-3"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search tools… (press /)" aria-label="Search tools" autocomplete="off">
+    </div>
     <div class="header-preferences">
       <div id="site-clock" class="site-clock" aria-live="off">
         <time id="site-date"></time>
@@ -20,27 +33,14 @@
         <time id="site-time"></time>
       </div>
     </div>
-    <div class="header-download-slot">
-      <button id="download-all-offline" class="offline-download-icon" type="button"
-        aria-label="Download all tools as a ZIP"
-        data-tooltip="Download the complete offline site as a ZIP">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
-          <path d="M5 17v3h14v-3"></path>
-        </svg>
-      </button>
-    </div>
     <details class="display-settings">
-      <summary aria-label="Date and time settings" title="Date and time settings">⚙</summary>
+      <summary class="button button--secondary button--icon" aria-label="Date and time settings" title="Date and time settings">⚙</summary>
       <div class="settings-menu">
         <label><input id="show-date" type="checkbox" checked> Show date</label>
         <label><input id="show-time" type="checkbox" checked> Show time</label>
         <label><input id="show-seconds" type="checkbox" checked> Show seconds</label>
       </div>
     </details>
-    <div class="search">
-      <input id="search" type="search" placeholder="Search tools… (press /)" aria-label="Search tools" autocomplete="off">
-    </div>
   </header>
   <main>
     <p id="overview-download-status" class="download-status" role="status" aria-live="polite"></p>

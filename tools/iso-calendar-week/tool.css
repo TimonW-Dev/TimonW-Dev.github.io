@@ -1,0 +1,66 @@
+.tile[data-tool="iso-calendar-week"] { align-self: start; }
+
+.iso-week {
+  display: grid;
+  gap: .1rem;
+  justify-items: start;
+  font-variant-numeric: tabular-nums;
+}
+.iso-week-label {
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+.iso-week-main {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.iso-week-number {
+  color: var(--accent);
+  font-size: 3.25rem;
+  line-height: 1;
+}
+
+.iso-week-checker {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.iso-week-checker h2 { margin: 0; font-size: 1.1rem; }
+.iso-week-checker-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .75rem;
+}
+.iso-week-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.iso-week-date-field input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .5rem .7rem;
+}
+.iso-week-date-field input[aria-invalid="true"] { border-color: var(--danger); }
+.iso-week-date-result { margin: 0; min-height: 1.4em; font-variant-numeric: tabular-nums; }
+.iso-week-date-result[data-state="error"] { color: var(--danger-text); }
+.iso-week-date-result[data-state="result"] { color: var(--text); }
+
+@media (max-width: 500px) {
+  .iso-week-checker-form { grid-template-columns: 1fr; }
+}
